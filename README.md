@@ -229,3 +229,9 @@ The screenshots above were captured from the running application and its Swagger
 ## Documentation
 
 [Architecture](docs/ARCHITECTURE.md) · [API](docs/API.md) · [Deployment](docs/DEPLOYMENT.md) · [Demo guide](docs/DEMO_GUIDE.md) · [Privacy & threat model](docs/PRIVACY_AND_THREAT_MODEL.md) · [Arabic usage guide](docs/USAGE_AR.md) · [Changelog](CHANGELOG.md)
+
+## Project Demo
+
+Watch the UniSignal v1.4.0 demonstration:
+
+[![Watch UniSignal Demo](https://img.youtube.com/vi/e_94mSQ6hII/0.jpg)](https://youtu.be/e_94mSQ6hII)
