@@ -1,0 +1,4 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+.leaflet-container{background:#e2e8f0;font:inherit}

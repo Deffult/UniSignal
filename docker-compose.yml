@@ -1,0 +1,46 @@
+# Demo (default): SQLite, fictional data.   docker compose up --build   -> http://localhost:8080
+# Real deployment: copy .env.example to .env, fill it in, then
+#   docker compose --env-file .env --profile postgres up --build -d
+services:
+  backend:
+    build: ./backend
+    environment:
+      UNISIGNAL_ENV: ${UNISIGNAL_ENV:-development}
+      DATABASE_URL: ${DATABASE_URL:-}
+      SQLITE_URL: sqlite:////data/unisignal.db
+      ADMIN_TOKENS: ${ADMIN_TOKENS:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-demo-admin-token}
+      UNISIGNAL_SALT: ${UNISIGNAL_SALT:-dev-salt-change-me}
+      UNISIGNAL_SEED: ${UNISIGNAL_SEED:-}
+      CAMPUS_CONFIG: ${CAMPUS_CONFIG:-}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      MAINTENANCE_INTERVAL_MIN: ${MAINTENANCE_INTERVAL_MIN:-30}
+    volumes: ["unisignal-data:/data", "./config:/app/config:ro"]
+    expose: ["8000"]
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  db:
+    image: postgres:16-alpine
+    profiles: ["postgres"]
+    environment: { POSTGRES_USER: unisignal, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-change-me-in-env}", POSTGRES_DB: unisignal }
+    volumes: ["pg-data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U unisignal -d unisignal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  unisignal-data: {}
+  pg-data: {}

@@ -1,0 +1,11 @@
+{
+  "name": "Example University (TEMPLATE - replace with your campus)",
+  "description": "Template file. Trace your own campus plan: coordinates are metres, origin at the top-left corner.",
+  "fictional": true,
+  "map": { "width": 1000, "height": 700 },
+  "buildings": [
+    { "code": "LIB", "name": "Library", "x": 120, "y": 100, "w": 160, "h": 110, "services": ["wifi", "study", "printer", "elevator"] },
+    { "code": "SCI", "name": "Science Hall", "x": 340, "y": 80, "w": 150, "h": 120, "services": ["wifi", "lab", "elevator", "study"] },
+    { "code": "ENG", "name": "Engineering", "x": 560, "y": 90, "w": 170, "h": 110, "services": ["wifi", "lab", "printer"] }
+  ]
+}

@@ -1,0 +1,31 @@
+node_modules/
+dist/
+__pycache__/
+*.db
+*.db-wal
+*.db-shm
+.pytest_cache/
+.env
+config/campus.json
+backend/config/campus.json
+
+# Python environments
+.venv/
+venv/
+backend/.venv/
+
+# Environment and secrets
+.env.*
+!.env.example
+
+# Databases and runtime files
+*.sqlite
+*.sqlite3
+*.log
+.coverage
+htmlcov/
+
+# Build and test artifacts
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
